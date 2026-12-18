@@ -1,0 +1,19 @@
+meta {
+  name: ผิด type=phone ไม่อยู่ในรายการ (400)
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{host}}/equipments?type=phone
+  body: none
+  auth: none
+}
+
+params:query {
+  type: phone
+}
+
+assert {
+  res.status: eq 400
+}

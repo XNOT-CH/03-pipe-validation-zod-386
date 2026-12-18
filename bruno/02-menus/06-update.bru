@@ -1,0 +1,21 @@
+meta {
+  name: แก้ราคาเมนูรหัส 3 เป็น 50 (200)
+  type: http
+  seq: 6
+}
+
+patch {
+  url: {{host}}/menus/3
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "price": 50
+  }
+}
+
+assert {
+  res.status: eq 200
+}

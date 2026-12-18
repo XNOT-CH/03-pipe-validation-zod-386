@@ -1,0 +1,25 @@
+meta {
+  name: สร้างเมนูใหม่ ได้รหัส 11 (201)
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{host}}/menus
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "ข้าวไข่เจียว",
+    "shop": "ร้านป้าแดง",
+    "category": "rice",
+    "price": 35,
+    "spicyLevel": 0
+  }
+}
+
+assert {
+  res.status: eq 201
+}

@@ -1,0 +1,25 @@
+meta {
+  name: ผิด POST startHour=20 นอกช่วง 8-18 (400)
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{host}}/bookings
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "room": "R301",
+    "bookedBy": "ปรีชา มั่นคง",
+    "date": "2026-12-19",
+    "startHour": 20,
+    "hours": 1
+  }
+}
+
+assert {
+  res.status: eq 400
+}

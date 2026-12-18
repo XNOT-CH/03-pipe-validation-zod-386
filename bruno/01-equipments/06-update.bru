@@ -1,0 +1,21 @@
+meta {
+  name: แก้สถานะรหัส 3 เป็น borrowed (200)
+  type: http
+  seq: 6
+}
+
+patch {
+  url: {{host}}/equipments/3
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "status": "borrowed"
+  }
+}
+
+assert {
+  res.status: eq 200
+}

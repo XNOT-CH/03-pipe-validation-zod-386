@@ -1,0 +1,19 @@
+meta {
+  name: ค้นหาชื่อ q=กล้อง (200)
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{host}}/equipments/search?q=กล้อง
+  body: none
+  auth: none
+}
+
+params:query {
+  q: กล้อง
+}
+
+assert {
+  res.status: eq 200
+}

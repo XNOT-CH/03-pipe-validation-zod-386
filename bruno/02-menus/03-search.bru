@@ -1,0 +1,19 @@
+meta {
+  name: ค้นหาชื่ออาหารหรือร้าน q=coffee (200)
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{host}}/menus/search?q=coffee
+  body: none
+  auth: none
+}
+
+params:query {
+  q: coffee
+}
+
+assert {
+  res.status: eq 200
+}

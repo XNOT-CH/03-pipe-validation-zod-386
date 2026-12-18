@@ -1,0 +1,19 @@
+meta {
+  name: ผิด date=14-12-2026 ไม่ตรงรูปแบบ (400)
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{host}}/bookings?date=14-12-2026
+  body: none
+  auth: none
+}
+
+params:query {
+  date: 14-12-2026
+}
+
+assert {
+  res.status: eq 400
+}

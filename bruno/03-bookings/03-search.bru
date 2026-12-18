@@ -1,0 +1,19 @@
+meta {
+  name: ค้นหาชื่อผู้จอง q=somsak (200)
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{host}}/bookings/search?q=somsak
+  body: none
+  auth: none
+}
+
+params:query {
+  q: somsak
+}
+
+assert {
+  res.status: eq 200
+}

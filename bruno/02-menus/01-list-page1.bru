@@ -1,0 +1,20 @@
+meta {
+  name: อ่านรายการหน้า 1 หน้าละ 3 (200)
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{host}}/menus?page=1&limit=3
+  body: none
+  auth: none
+}
+
+params:query {
+  page: 1
+  limit: 3
+}
+
+assert {
+  res.status: eq 200
+}

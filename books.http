@@ -1,0 +1,120 @@
+@host = http://localhost:3000/v1
+
+### อ่านรายการหน้าแรก หน้าละ 3 รายการ ต้องได้รหัส 200
+GET {{host}}/books?page=1&limit=3
+
+### กรองตามหมวด programming ต้องได้รหัส 200
+GET {{host}}/books?category=programming
+
+### ค้นหาจากคำสำคัญ ต้องได้รหัส 200
+GET {{host}}/books/search?q=ฐานข้อมูล
+
+### อ่านหนังสือเล่มที่ 3 ต้องได้รหัส 200
+GET {{host}}/books/3
+
+### สร้างรายการใหม่ ต้องได้รหัส 201
+POST {{host}}/books
+Content-Type: application/json
+
+{
+  "title": "วิศวกรรมซอฟต์แวร์",
+  "author": "สิรินทร์ ใจงาม",
+  "category": "programming",
+  "price": 440,
+  "year": 2567
+}
+
+### แก้ราคาหนังสือเล่มที่ 3 ต้องได้รหัส 200
+PATCH {{host}}/books/3
+Content-Type: application/json
+
+{ "price": 350 }
+
+### ลบหนังสือเล่มที่ 11 ต้องได้รหัส 204 และไม่มีส่วนเนื้อหา
+DELETE {{host}}/books/11
+
+### กรณีไม่พบรายการ ต้องได้รหัส 404
+GET {{host}}/books/99
+
+### ส่งข้อมูลผิด page เป็น 0 ต้องได้รหัส 400
+GET {{host}}/books?page=0
+
+### ส่งข้อมูลผิด limit เกิน 50 ต้องได้รหัส 400
+GET {{host}}/books?limit=100
+
+### ส่งข้อมูลผิด รหัสไม่ใช่ตัวเลข ต้องได้รหัส 400
+GET {{host}}/books/abc
+
+### ส่งข้อมูลผิด ไม่ระบุคำค้น q ต้องได้รหัส 400
+GET {{host}}/books/search
+
+### ไม่ระบุเวอร์ชัน ต้องได้รหัส 404
+GET http://localhost:3000/books/3
+
+### ทดลองที่ 1: ส่ง price เป็นข้อความ และส่ง year เป็นค่าติดลบ
+POST {{host}}/books
+Content-Type: application/json
+
+{
+  "title": "",
+  "author": "ผู้ทดสอบ",
+  "category": "unknown_cat",
+  "price": "แพงมาก",
+  "year": -99
+}
+
+### ทดลองที่ 2: แอบส่งเขตข้อมูล id และ role เข้ามาพร้อมข้อมูลหนังสือ
+POST {{host}}/books
+Content-Type: application/json
+
+{
+  "id": 1,
+  "title": "หนังสือแทรกแซงรหัส",
+  "author": "ผู้ทดสอบ",
+  "category": "programming",
+  "price": 300,
+  "year": 2567,
+  "isVerified": true
+}
+
+### ส่งข้อมูลผิด category ไม่อยู่ในรายการ ต้องได้รหัส 400
+GET {{host}}/books?category=unknown
+
+### ส่งข้อมูลผิด คำค้น q เป็นค่าว่าง ต้องได้รหัส 400
+GET {{host}}/books/search?q=
+
+### ส่งข้อมูลผิด ไม่ส่ง title และ price ติดลบ ต้องได้รหัส 400
+POST {{host}}/books
+Content-Type: application/json
+
+{
+  "author": "ผู้ทดสอบ",
+  "category": "programming",
+  "price": -50,
+  "year": 2567
+}
+
+### แอบส่ง id: 1 พร้อมข้อมูลครบ ต้องได้รหัส 201 และ id ถูกตัดทิ้ง
+POST {{host}}/books
+Content-Type: application/json
+
+{
+  "id": 1,
+  "title": "หนังสือแทรกแซงรหัส",
+  "author": "ผู้ทดสอบ",
+  "category": "programming",
+  "price": 300,
+  "year": 2567
+}
+
+### ส่งข้อมูลผิด PATCH ด้วย Body ว่าง ต้องได้รหัส 400
+PATCH {{host}}/books/3
+Content-Type: application/json
+
+{}
+
+### ส่งข้อมูลผิด PATCH ด้วย id ส่วนเกิน ต้องได้รหัส 400
+PATCH {{host}}/books/3
+Content-Type: application/json
+
+{ "id": 99 }

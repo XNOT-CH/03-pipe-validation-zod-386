@@ -1,0 +1,20 @@
+meta {
+  name: กรอง type=camera และ status=available (200)
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{host}}/equipments?type=camera&status=available
+  body: none
+  auth: none
+}
+
+params:query {
+  type: camera
+  status: available
+}
+
+assert {
+  res.status: eq 200
+}

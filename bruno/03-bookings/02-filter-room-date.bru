@@ -1,0 +1,20 @@
+meta {
+  name: กรอง room=R301 และ date=2026-12-14 (200)
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{host}}/bookings?room=R301&date=2026-12-14
+  body: none
+  auth: none
+}
+
+params:query {
+  room: R301
+  date: 2026-12-14
+}
+
+assert {
+  res.status: eq 200
+}

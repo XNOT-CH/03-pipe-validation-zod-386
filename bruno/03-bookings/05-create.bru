@@ -1,0 +1,25 @@
+meta {
+  name: สร้างการจองใหม่ ได้รหัส 11 (201)
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{host}}/bookings
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "room": "R401",
+    "bookedBy": "ปรีชา มั่นคง",
+    "date": "2026-12-19",
+    "startHour": 10,
+    "hours": 2
+  }
+}
+
+assert {
+  res.status: eq 201
+}

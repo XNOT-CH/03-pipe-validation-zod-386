@@ -1,0 +1,19 @@
+meta {
+  name: ผิด maxPrice=abc ไม่ใช่ตัวเลข (400)
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{host}}/menus?maxPrice=abc
+  body: none
+  auth: none
+}
+
+params:query {
+  maxPrice: abc
+}
+
+assert {
+  res.status: eq 400
+}

@@ -1,0 +1,40 @@
+@host = http://localhost:3000/v1
+
+### อ่านรายการหน้า 1 หน้าละ 3 รายการ ต้องได้รหัส 200
+GET {{host}}/menus?page=1&limit=3
+
+### กรอง shop=ร้านป้าแดง และ maxPrice=45 ต้องได้รหัส 200
+GET {{host}}/menus?shop=ร้านป้าแดง&maxPrice=45
+
+### ค้นหาจากชื่ออาหารและชื่อร้าน ต้องได้รหัส 200
+GET {{host}}/menus/search?q=coffee
+
+### อ่านเมนูรหัส 3 ต้องได้รหัส 200
+GET {{host}}/menus/3
+
+### สร้างเมนูใหม่ ต้องได้รหัส 201
+POST {{host}}/menus
+Content-Type: application/json
+
+{
+  "name": "ข้าวไข่เจียว",
+  "shop": "ร้านป้าแดง",
+  "category": "rice",
+  "price": 35,
+  "spicyLevel": 0
+}
+
+### แก้ราคาเมนูรหัส 3 ต้องได้รหัส 200
+PATCH {{host}}/menus/3
+Content-Type: application/json
+
+{ "price": 50 }
+
+### ลบเมนูรหัส 11 ต้องได้รหัส 204 และไม่มีส่วนเนื้อหา
+DELETE {{host}}/menus/11
+
+### ส่งข้อมูลผิด maxPrice ติดลบ ต้องได้รหัส 400
+GET {{host}}/menus?maxPrice=-5
+
+### ส่งข้อมูลผิด maxPrice ไม่ใช่ตัวเลข ต้องได้รหัส 400
+GET {{host}}/menus?maxPrice=abc

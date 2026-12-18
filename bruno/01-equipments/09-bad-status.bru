@@ -1,0 +1,19 @@
+meta {
+  name: ผิด status=lost ไม่อยู่ในรายการ (400)
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{host}}/equipments?status=lost
+  body: none
+  auth: none
+}
+
+params:query {
+  status: lost
+}
+
+assert {
+  res.status: eq 400
+}

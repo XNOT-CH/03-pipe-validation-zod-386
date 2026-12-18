@@ -1,0 +1,25 @@
+meta {
+  name: สร้างอุปกรณ์ใหม่ ได้รหัส 11 (201)
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{host}}/equipments
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "เซนเซอร์วัดแสง",
+    "type": "sensor",
+    "status": "available",
+    "pricePerDay": 60,
+    "year": 2568
+  }
+}
+
+assert {
+  res.status: eq 201
+}

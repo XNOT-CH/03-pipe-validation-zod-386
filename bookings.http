@@ -1,0 +1,140 @@
+@host = http://localhost:3000/v1
+
+### อ่านรายการหน้า 1 หน้าละ 3 รายการ ต้องได้รหัส 200
+GET {{host}}/bookings?page=1&limit=3
+
+### กรอง room=R301 และ date=2026-12-14 ต้องได้รหัส 200
+GET {{host}}/bookings?room=R301&date=2026-12-14
+
+### ค้นหาจากชื่อผู้จอง ต้องได้รหัส 200
+GET {{host}}/bookings/search?q=somsak
+
+### อ่านการจองรหัส 3 ต้องได้รหัส 200
+GET {{host}}/bookings/3
+
+### สร้างการจองใหม่ ต้องได้รหัส 201
+POST {{host}}/bookings
+Content-Type: application/json
+
+{
+  "room": "R401",
+  "bookedBy": "ปรีชา มั่นคง",
+  "date": "2026-12-19",
+  "startHour": 10,
+  "hours": 2
+}
+
+### แก้ชั่วโมงเริ่มของการจองรหัส 3 ต้องได้รหัส 200
+PATCH {{host}}/bookings/3
+Content-Type: application/json
+
+{ "startHour": 14 }
+
+### ลบการจองรหัส 11 ต้องได้รหัส 204 และไม่มีส่วนเนื้อหา
+DELETE {{host}}/bookings/11
+
+### ส่งข้อมูลผิด date ไม่ตรงรูปแบบ YYYY-MM-DD ต้องได้รหัส 400
+GET {{host}}/bookings?date=14-12-2026
+
+### ส่งข้อมูลผิด startHour อยู่นอกช่วง 8 ถึง 18 ต้องได้รหัส 400
+POST {{host}}/bookings
+Content-Type: application/json
+
+{
+  "room": "R301",
+  "bookedBy": "ปรีชา มั่นคง",
+  "date": "2026-12-19",
+  "startHour": 20,
+  "hours": 1
+}
+
+### ส่งข้อมูลผิด date ไม่มีอยู่จริงในปฏิทิน ต้องได้รหัส 400
+POST {{host}}/bookings
+Content-Type: application/json
+
+{
+  "room": "R301",
+  "bookedBy": "ปรีชา มั่นคง",
+  "date": "2026-02-31",
+  "startHour": 10,
+  "hours": 1
+}
+
+### ส่งข้อมูลผิด room ไม่อยู่ในรายการ ต้องได้รหัส 400
+POST {{host}}/bookings
+Content-Type: application/json
+
+{
+  "room": "R999",
+  "bookedBy": "ปรีชา มั่นคง",
+  "date": "2026-12-19",
+  "startHour": 10,
+  "hours": 1
+}
+
+### ส่งข้อมูลผิด เวลาสิ้นสุด (startHour + hours) เกิน 20 นาฬิกา ต้องได้รหัส 400
+POST {{host}}/bookings
+Content-Type: application/json
+
+{
+  "room": "R301",
+  "bookedBy": "ปรีชา มั่นคง",
+  "date": "2026-12-19",
+  "startHour": 18,
+  "hours": 4
+}
+
+### ส่งข้อมูลผิด bookedBy เป็นช่องว่าง และ hours เกิน 4 ต้องได้รหัส 400
+POST {{host}}/bookings
+Content-Type: application/json
+
+{
+  "room": "R301",
+  "bookedBy": "   ",
+  "date": "2026-12-19",
+  "startHour": 9,
+  "hours": 5
+}
+
+### แอบส่ง id: 1 พร้อมข้อมูลครบ ต้องได้รหัส 201 และ id ถูกตัดทิ้ง
+POST {{host}}/bookings
+Content-Type: application/json
+
+{
+  "id": 1,
+  "room": "R402",
+  "bookedBy": "ปรีชา มั่นคง",
+  "date": "2026-12-20",
+  "startHour": 9,
+  "hours": 2
+}
+
+### ส่งข้อมูลผิด PATCH ด้วย Body ว่าง ต้องได้รหัส 400
+PATCH {{host}}/bookings/3
+Content-Type: application/json
+
+{}
+
+### ส่งข้อมูลผิด PATCH ด้วย id ส่วนเกิน ต้องได้รหัส 400
+PATCH {{host}}/bookings/3
+Content-Type: application/json
+
+{ "id": 99 }
+
+### ส่งข้อมูลผิด room ใน Query String ไม่อยู่ในรายการ ต้องได้รหัส 400
+GET {{host}}/bookings?room=R999
+
+### ส่งข้อมูลผิด page เป็น 0 ต้องได้รหัส 400
+GET {{host}}/bookings?page=0
+
+### ส่งข้อมูลผิด limit เกิน 50 ต้องได้รหัส 400
+GET {{host}}/bookings?limit=100
+
+### ส่งข้อมูลผิด คำค้น q เป็นค่าว่าง ต้องได้รหัส 400
+GET {{host}}/bookings/search?q=
+
+### ส่งข้อมูลผิด รหัสไม่ใช่ตัวเลข ต้องได้รหัส 400
+GET {{host}}/bookings/abc
+
+### กรณีไม่พบรายการ ต้องได้รหัส 404
+GET {{host}}/bookings/99

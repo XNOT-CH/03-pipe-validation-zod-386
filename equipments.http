@@ -1,0 +1,40 @@
+@host = http://localhost:3000/v1
+
+### อ่านรายการหน้า 1 หน้าละ 3 รายการ ต้องได้รหัส 200
+GET {{host}}/equipments?page=1&limit=3
+
+### กรอง type=camera และ status=available ต้องได้รหัส 200
+GET {{host}}/equipments?type=camera&status=available
+
+### ค้นหาจากชื่ออุปกรณ์ ต้องได้รหัส 200
+GET {{host}}/equipments/search?q=กล้อง
+
+### อ่านอุปกรณ์รหัส 3 ต้องได้รหัส 200
+GET {{host}}/equipments/3
+
+### สร้างอุปกรณ์ใหม่ ต้องได้รหัส 201
+POST {{host}}/equipments
+Content-Type: application/json
+
+{
+  "name": "เซนเซอร์วัดแสง",
+  "type": "sensor",
+  "status": "available",
+  "pricePerDay": 60,
+  "year": 2568
+}
+
+### แก้สถานะอุปกรณ์รหัส 3 ต้องได้รหัส 200
+PATCH {{host}}/equipments/3
+Content-Type: application/json
+
+{ "status": "borrowed" }
+
+### ลบอุปกรณ์รหัส 11 ต้องได้รหัส 204 และไม่มีส่วนเนื้อหา
+DELETE {{host}}/equipments/11
+
+### ส่งข้อมูลผิด type ไม่อยู่ในรายการ ต้องได้รหัส 400
+GET {{host}}/equipments?type=phone
+
+### ส่งข้อมูลผิด status ไม่อยู่ในรายการ ต้องได้รหัส 400
+GET {{host}}/equipments?status=lost

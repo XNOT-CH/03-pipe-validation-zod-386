@@ -1,0 +1,19 @@
+meta {
+  name: ผิด maxPrice=-5 ติดลบ (400)
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{host}}/menus?maxPrice=-5
+  body: none
+  auth: none
+}
+
+params:query {
+  maxPrice: -5
+}
+
+assert {
+  res.status: eq 400
+}

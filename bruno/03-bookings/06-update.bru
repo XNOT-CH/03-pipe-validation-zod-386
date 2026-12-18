@@ -1,0 +1,21 @@
+meta {
+  name: แก้ชั่วโมงเริ่มของรหัส 3 เป็น 14 (200)
+  type: http
+  seq: 6
+}
+
+patch {
+  url: {{host}}/bookings/3
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "startHour": 14
+  }
+}
+
+assert {
+  res.status: eq 200
+}

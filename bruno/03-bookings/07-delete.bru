@@ -1,0 +1,15 @@
+meta {
+  name: ลบรายการรหัส 11 (204)
+  type: http
+  seq: 7
+}
+
+delete {
+  url: {{host}}/bookings/11
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 204
+}
